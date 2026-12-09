@@ -1,0 +1,296 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.veg-page {
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+/* NAVBAR */
+
+.veg-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 7%;
+  background: white;
+  box-shadow: 0 2px 10px #ddd;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.veg-logo {
+  font-size: 32px;
+  color: #6b168e;
+}
+
+.veg-logo span,
+.veg-footer span {
+  color: #ff3867;
+}
+
+.veg-links {
+  display: flex;
+  gap: 28px;
+}
+
+.veg-links a {
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+}
+
+.veg-links a:hover {
+  color: #6b168e;
+}
+
+.veg-cart {
+  padding: 12px 20px;
+  background: #6b168e;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* BANNER */
+
+.veg-banner {
+  background: linear-gradient(120deg, #e1f8d9, #c6edc1);
+  padding: 65px 9%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.veg-banner h1 {
+  font-size: 40px;
+  color: #23642c;
+  margin-bottom: 15px;
+}
+
+.veg-banner p {
+  font-size: 17px;
+  margin-bottom: 18px;
+}
+
+.veg-banner h3 {
+  color: #347d34;
+}
+
+.veg-banner-image {
+  font-size: 75px;
+}
+
+/* CATEGORIES */
+
+.veg-categories {
+  padding: 40px 8%;
+  text-align: center;
+}
+
+.veg-categories h2 {
+  color: #286b32;
+  margin-bottom: 25px;
+}
+
+.veg-category-list {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.veg-category-list span {
+  background: #e9f7e7;
+  padding: 15px 22px;
+  border-radius: 25px;
+  color: #286b32;
+  font-weight: bold;
+}
+
+/* PRODUCTS */
+
+.veg-products {
+  padding: 50px 8%;
+  background: #f8fff7;
+}
+
+.veg-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.veg-heading h2 {
+  font-size: 30px;
+  color: #286b32;
+  margin-bottom: 10px;
+}
+
+.veg-heading p {
+  color: #777;
+}
+
+.veg-product-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.veg-product-card {
+  background: white;
+  padding: 22px 15px;
+  border-radius: 13px;
+  text-align: center;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+  position: relative;
+  transition: 0.3s;
+}
+
+.veg-product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 18px #c8dfc5;
+}
+
+.veg-offer {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #e4f6e2;
+  color: #287d32;
+  font-size: 11px;
+  padding: 6px 9px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.veg-product-image {
+  font-size: 65px;
+  margin: 20px 0;
+}
+
+.veg-product-card h3 {
+  margin-bottom: 10px;
+}
+
+.veg-weight {
+  color: #888;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.veg-product-card h4 {
+  color: #286b32;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.veg-product-card button {
+  background: white;
+  border: 1px solid #328a39;
+  color: #328a39;
+  padding: 9px 28px;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.veg-product-card button:hover {
+  background: #328a39;
+  color: white;
+}
+
+/* CART SUMMARY */
+
+.veg-cart-summary {
+  background: #eaf7e8;
+  padding: 35px;
+  text-align: center;
+}
+
+.veg-cart-summary h2 {
+  color: #286b32;
+  margin-bottom: 12px;
+}
+
+.veg-cart-summary p {
+  margin-bottom: 12px;
+}
+
+.veg-cart-summary h3 {
+  margin-bottom: 15px;
+}
+
+.veg-cart-summary button {
+  background: #328a39;
+  color: white;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+/* FOOTER */
+
+.veg-footer {
+  background: #281033;
+  color: white;
+  padding: 35px;
+  text-align: center;
+}
+
+.veg-footer h2 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.veg-footer p {
+  margin: 10px 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+  .veg-navbar {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .veg-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .veg-banner {
+    flex-direction: column;
+    text-align: center;
+    gap: 25px;
+  }
+
+  .veg-banner h1 {
+    font-size: 30px;
+  }
+
+  .veg-product-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 450px) {
+  .veg-product-container {
+    grid-template-columns: 1fr;
+  }
+
+  .veg-banner-image {
+    font-size: 50px;
+  }
+}
