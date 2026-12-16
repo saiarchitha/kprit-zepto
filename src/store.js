@@ -1,9 +1,11 @@
+
 import { configureStore } from "@reduxjs/toolkit";
-import cartReducers from "./Cartslice"
+import cartReducer from "./CartSlice";
+
 const store = configureStore({
-    reducer: {
-        cart: cartReducers
-    }
+  reducer: {
+    cart: cartReducer
+  }
 });
 
 export default store;

@@ -1,15 +1,16 @@
+
 import React from "react";
 import "./Veg.css";
 
 import { useDispatch, useSelector } from "react-redux";
-import { addToCart } from "./Cartslice";
+import { addToCart } from "./CartSlice";
+import { toast } from "react-toastify";
 
 function Veg() {
-
   const dispatch = useDispatch();
 
   const cartItems = useSelector(
-    globalState => globalState.cart
+    (globalState) => globalState.cart || []
   );
 
   const vegetables = [
@@ -26,26 +27,14 @@ function Veg() {
     { id: 11, name: "Spinach", price: 25, emoji: "🥬", weight: "1 bunch", offer: "Fresh" }
   ];
 
+  // Add vegetable to cart
+  const handleAddToCart = (item) => {
+    dispatch(addToCart(item));
+    toast.success(item.name + " added to cart!");
+  };
+
   return (
     <div className="veg-page">
-
-      {/* NAVBAR */}
-      <nav className="veg-navbar">
-        <h1 className="veg-logo">zepto<span>.</span></h1>
-
-        <div className="veg-links">
-          <a href="#home">Home</a>
-          <a href="#vegetables">Veg</a>
-          <a href="#nonveg">Non-Veg</a>
-          <a href="#about">About Us</a>
-        </div>
-
-        <button className="veg-cart">
-          🛒 Cart ({cartItems.reduce(
-            (total, item) => total + item.quantity, 0
-          )})
-        </button>
-      </nav>
 
       {/* BANNER */}
       <section className="veg-banner">
@@ -104,7 +93,10 @@ function Veg() {
               <h4>₹{item.price}</h4>
 
               {/* ADD TO CART BUTTON */}
-              <button onClick={() => dispatch(addToCart(item))}>
+              <button
+                type="button"
+                onClick={() => handleAddToCart(item)}
+              >
                 + Add to Cart
               </button>
 
@@ -128,4 +120,3 @@ function Veg() {
 }
 
 export default Veg;
-

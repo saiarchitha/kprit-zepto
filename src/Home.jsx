@@ -1,29 +1,29 @@
 
 import React from "react";
+import { Link } from "react-router-dom";
 import "./Home.css";
 
 function Home() {
+
+  // Scroll to Categories section
+  const scrollToCategories = () => {
+    const categories = document.getElementById("categories");
+
+    if (categories) {
+      categories.scrollIntoView({
+        behavior: "smooth"
+      });
+    }
+  };
+
   return (
     <div className="home-page">
-
-      {/* NAVBAR */}
-      <nav className="home-navbar">
-        <h1 className="home-logo">zepto<span>.</span></h1>
-
-        <div className="home-links">
-          <a href="#home">Home</a>
-          <a href="#categories">Categories</a>
-          <a href="#offers">Offers</a>
-          <a href="#about">About Us</a>
-        </div>
-
-        <button className="home-cart">🛒 Cart</button>
-      </nav>
 
       {/* HERO SECTION */}
       <section className="home-hero" id="home">
 
         <div className="home-text">
+
           <h1>
             Groceries Delivered
             <br />
@@ -35,16 +35,19 @@ function Home() {
             delivered straight to your doorstep.
           </p>
 
-          <button onClick={() =>
-            document.getElementById("categories").scrollIntoView({
-              behavior: "smooth"
-            })
-          }>
+          <button
+            type="button"
+            onClick={scrollToCategories}
+          >
             Shop Now →
           </button>
+
         </div>
 
-        <div className="home-banner">
+        <div
+          className="home-banner"
+          aria-label="Grocery shopping illustration"
+        >
           🛒
           <div>🥦 🍅 🥕 🍎</div>
         </div>
@@ -53,6 +56,7 @@ function Home() {
 
       {/* FEATURES */}
       <section className="home-features">
+
         <div>
           <h2>⚡</h2>
           <h3>Fast Delivery</h3>
@@ -70,12 +74,14 @@ function Home() {
           <h3>Best Prices</h3>
           <p>Affordable prices every day</p>
         </div>
+
       </section>
 
       {/* CATEGORIES */}
       <section className="home-categories" id="categories">
 
         <h2>Shop By Category</h2>
+
         <p>Everything you need in one place</p>
 
         <div className="home-category-container">
@@ -84,31 +90,32 @@ function Home() {
             <div>🥦</div>
             <h3>Vegetables</h3>
             <p>Fresh farm vegetables</p>
-            <a href="#veg">Explore Now →</a>
+            <Link to="/veg">Explore Now →</Link>
           </div>
 
           <div className="home-category-card">
             <div>🍗</div>
             <h3>Non-Veg</h3>
             <p>Fresh chicken, fish and eggs</p>
-            <a href="#nonveg">Explore Now →</a>
+            <Link to="/nonveg">Explore Now →</Link>
           </div>
 
           <div className="home-category-card">
             <div>🍎</div>
             <h3>Fruits</h3>
             <p>Healthy and fresh fruits</p>
-            <a href="#fruits">Explore Now →</a>
+            <span>Coming Soon</span>
           </div>
 
           <div className="home-category-card">
             <div>🥛</div>
             <h3>Dairy Products</h3>
             <p>Milk, butter and cheese</p>
-            <a href="#dairy">Explore Now →</a>
+            <span>Coming Soon</span>
           </div>
 
         </div>
+
       </section>
 
       {/* DISCOUNT COUPONS */}
@@ -137,10 +144,12 @@ function Home() {
           </div>
 
         </div>
+
       </section>
 
       {/* ABOUT */}
       <section className="home-about" id="about">
+
         <h2>Why Choose Zepto?</h2>
 
         <p>
@@ -149,13 +158,24 @@ function Home() {
           and daily essentials from the comfort of your home.
           We focus on quality, convenience and affordability.
         </p>
+
       </section>
 
       {/* FOOTER */}
       <footer className="home-footer">
-        <h2>zepto<span>.</span></h2>
-        <p>Your daily essentials, delivered with love ❤️</p>
-        <p>© 2026 Zepto Grocery Store</p>
+
+        <h2>
+          zepto<span>.</span>
+        </h2>
+
+        <p>
+          Your daily essentials, delivered with love ❤️
+        </p>
+
+        <p>
+          © 2026 Zepto Grocery Store. All rights reserved.
+        </p>
+
       </footer>
 
     </div>
@@ -163,4 +183,3 @@ function Home() {
 }
 
 export default Home;
-
