@@ -2,13 +2,16 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const cartSlice = createSlice({
+
   name: "cart",
 
   initialState: [],
 
   reducers: {
+
     // Add product to cart
     addToCart: (state, action) => {
+
       const product = action.payload;
 
       if (!product || product.id == null) {
@@ -20,17 +23,22 @@ const cartSlice = createSlice({
       );
 
       if (existingItem) {
+
         existingItem.quantity += 1;
+
       } else {
+
         state.push({
           ...product,
           quantity: 1
         });
+
       }
     },
 
     // Increase product quantity
     incrementQuantity: (state, action) => {
+
       const item = state.find(
         (item) => item.id === action.payload
       );
@@ -38,10 +46,12 @@ const cartSlice = createSlice({
       if (item) {
         item.quantity += 1;
       }
+
     },
 
     // Decrease product quantity
     decrementQuantity: (state, action) => {
+
       const item = state.find(
         (item) => item.id === action.payload
       );
@@ -49,20 +59,27 @@ const cartSlice = createSlice({
       if (item && item.quantity > 1) {
         item.quantity -= 1;
       }
+
     },
 
     // Remove individual product
     removeFromCart: (state, action) => {
+
       return state.filter(
         (item) => item.id !== action.payload
       );
+
     },
 
-    // Clear entire cart
+    // Clear entire cart after placing order
     clearCart: () => {
+
       return [];
+
     }
+
   }
+
 });
 
 // Export Redux actions

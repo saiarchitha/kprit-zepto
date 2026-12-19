@@ -1,0 +1,61 @@
+
+.orders-page {
+  padding: 30px;
+  text-align: center;
+  min-height: 70vh;
+}
+
+.orders-page h1 {
+  color: purple;
+  font-size: 32px;
+}
+
+.orders-page p {
+  color: gray;
+}
+
+.no-orders {
+  margin-top: 50px;
+  padding: 30px;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+}
+
+.order-card {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 25px auto;
+  max-width: 700px;
+  text-align: left;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.order-status {
+  background-color: #d4edda;
+  color: green;
+  padding: 7px 15px;
+  border-radius: 5px;
+}
+
+.order-products {
+  margin-top: 20px;
+}
+
+.order-item {
+  border-bottom: 1px solid #ddd;
+  padding: 10px;
+}
+
+.order-total {
+  color: purple;
+  text-align: right;
+  margin-top: 20px;
+}
